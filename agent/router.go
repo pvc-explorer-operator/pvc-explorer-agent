@@ -15,6 +15,7 @@ func RegisterRoutes(mux *http.ServeMux, root string, isReadonly func(*http.Reque
 	mux.Handle("/api/upload", guardWrite(handler.UploadHandler(root), isReadonly))
 	mux.Handle("/api/edit", guardWrite(handler.EditHandler(root), isReadonly))
 	mux.Handle("/api/rename", guardWrite(handler.RenameHandler(root), isReadonly))
+	mux.Handle("/api/chown", guardWrite(handler.ChownHandler(root), isReadonly))
 	mux.Handle("/api/clear", guardWrite(handler.ClearHandler(root), isReadonly))
 }
 
