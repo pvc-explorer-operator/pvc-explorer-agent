@@ -68,13 +68,19 @@ func resolveRoot(root string) (string, error) {
 	return filepath.Abs(root)
 }
 
+// parseFlags parses the agent command-line flags.
+func parseFlags(args []string) (root, pvcName, clusterName, uiOverlay string) {
+	fs := flag.NewFlagSet("agent", flag.ExitOnError)
+	fs.StringVar(&root, "root", "/", "Root directory to serve")
+	fs.StringVar(&pvcName, "pvc", "", "PVC claim name to watch for conflicts")
+	fs.StringVar(&clusterName, "cluster", "", "Cluster name shown in UI")
+	fs.StringVar(&uiOverlay, "ui-overlay", "/config", "Directory of UI files to serve instead of embedded defaults")
+	_ = fs.Parse(args)
+	return root, pvcName, clusterName, uiOverlay
+}
+
 func main() {
-	var root, pvcName, clusterName, uiOverlay string
-	flag.StringVar(&root, "root", "/data", "Root directory to serve")
-	flag.StringVar(&pvcName, "pvc", "", "PVC claim name to watch for conflicts")
-	flag.StringVar(&clusterName, "cluster", "", "Cluster name shown in UI")
-	flag.StringVar(&	uiOverlay, "ui-overlay", "/config", "Directory of UI files to serve instead of embedded defaults")
-	flag.Parse()
+	root, pvcName, clusterName, uiOverlay := parseFlags(os.Args[1:])
 
 	var err error
 	root, err = resolveRoot(root)
